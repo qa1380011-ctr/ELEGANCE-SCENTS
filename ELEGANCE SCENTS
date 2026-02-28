@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELEGANCE SCENTS | Luxury Fragrances</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        gold: {
+                            50: '#fdfcf7',
+                            100: '#f9f5e8',
+                            200: '#f0e6cc',
+                            300: '#e4d1a3',
+                            400: '#d4b574',
+                            500: '#c9a55a',
+                            600: '#b8934a',
+                            700: '#9a7640',
+                            800: '#7d5f3a',
+                            900: '#664e33',
+                        },
+                        cream: '#faf8f5',
+                        charcoal: '#1a1a1a',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { 
+            font-size: 1.125rem;
+            background-color: #faf8f5;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .glass-dark {
+            background: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .image-hover {
+            transition: transform 700ms cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 700ms ease;
+        }
+        .image-hover:hover {
+            transform: scale(1.05);
+            filter: grayscale(0);
+        }
+        .image-grayscale {
+            filter: grayscale(0.3);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .line-reveal {
+            width: 0;
+            transition: width 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .line-reveal.active {
+            width: 100%;
+        }
+        .btn-underline::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: currentColor;
+            transition: width 300ms ease;
+        }
+        .btn-underline:hover::after {
+            width: 100%;
+        }
+        .parallax-bg {
+            transform: translateY(0) scale(1.1);
+            transform-origin: center 30%;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-animation {
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(201, 165, 90, 0.3), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite;
+        }
+    </style>
+</head>
+<body class="font-sans text-stone-800 antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 py-6">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-2">
+                    <span class="font-serif text-2xl tracking-tight text-charcoal">ELEGANCE</span>
+                    <span class="w-8 h-px bg-gold-500"></span>
+                    <span class="text-xs tracking-widest uppercase text-gold-600">SCENTS</span>
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-10">
+                    <a href="#collections" class="relative text-sm tracking-wide text-stone-600 hover:text-charcoal transition-colors btn-underline py-1">Collections</a>
+                    <a href="#bestsellers" class="relative text-sm tracking-wide text-stone-600 hover:text-charcoal transition-colors btn-underline py-1">Bestsellers</a>
+                    <a href="#story" class="relative text-sm tracking-wide text-stone-600 hover:text-charcoal transition-colors btn-underline py-1">Our Story</a>
+                    <a href="#contact" class="relative text-sm tracking-wide text-stone-600 hover:text-charcoal transition-colors btn-underline py-1">Contact</a>
+                </div>
+
+                <!-- Cart & Menu -->
+                <div class="flex items-center space-x-4">
+                    <button class="relative p-2 text-stone-600 hover:text-charcoal transition-colors">
+                        <span class="iconify w-5 h-5" data-icon="lucide:shopping-bag"></span>
+                        <span class="absolute -top-1 -right-1 w-4 h-4 bg-gold-500 text-white text-xs rounded-full flex items-center justify-center">2</span>
+                    </button>
+                    <button class="md:hidden p-2 text-stone-600" id="menuBtn">
+                        <span class="iconify w-6 h-6" data-icon="lucide:menu"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="fixed inset-0 z-40 bg-cream transform translate-x-full transition-transform duration-500" id="mobileMenu">
+        <div class="flex flex-col items-center justify-center h-full space-y-8">
+            <a href="#collections" class="font-serif text-3xl text-charcoal mobile-link">Collections</a>
+            <a href="#bestsellers" class="font-serif text-3xl text-charcoal mobile-link">Bestsellers</a>
+            <a href="#story" class="font-serif text-3xl text-charcoal mobile-link">Our Story</a>
+            <a href="#contact" class="font-serif text-3xl text-charcoal mobile-link">Contact</a>
+            <button class="absolute top-6 right-6 p-2 text-stone-600" id="closeMenu">
+                <span class="iconify w-6 h-6" data-icon="lucide:x"></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0">
+            <img 
+                src="https://picsum.photos/seed/perfume-luxury/1920/1080.jpg" 
+                alt="Luxury Perfume" 
+                class="w-full h-full object-cover image-grayscale"
+                id="heroBg"
+            >
+            <div class="absolute inset-0 bg-gradient-to-t from-cream via-cream/40 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-cream/60 via-transparent to-cream/60"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative h-full max-w-7xl mx-auto px-6 md:px-12 flex items-center">
+            <div class="grid lg:grid-cols-2 gap-12 items-center w-full pt-20">
+                <!-- Left Content -->
+                <div class="space-y-8">
+                    <div class="overflow-hidden">
+                        <p class="text-xs uppercase tracking-[0.3em] text-gold-600 reveal" style="transition-delay: 0.1s">Luxury Fragrances</p>
+                    </div>
+                    <div class="overflow-hidden">
+                        <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl leading-[0.9] tracking-tight text-charcoal reveal" style="transition-delay: 0.2s">
+                            The Art of<br>
+                            <span class="italic text-gold-600">Scent</span>
+                        </h1>
+                    </div>
+                    <div class="overflow-hidden">
+                        <p class="text-lg text-stone-600 max-w-md reveal" style="transition-delay: 0.3s">
+                            Discover our exquisite collection of handcrafted perfumes, where every fragrance tells a unique story of elegance and sophistication.
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-4 reveal" style="transition-delay: 0.4s">
+                        <a href="#collections" class="inline-flex items-center justify-center px-8 py-4 bg-charcoal text-white text-sm uppercase tracking-widest hover:bg-gold-600 transition-colors duration-300">
+                            Explore Collection
+                        </a>
+                        <a href="#story" class="inline-flex items-center justify-center px-8 py-4 border border-charcoal text-charcoal text-sm uppercase tracking-widest hover:bg-charcoal hover:text-white transition-colors duration-300">
+                            Our Story
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Content - Featured Product -->
+                <div class="hidden lg:flex justify-center items-center">
+                    <div class="relative float-animation">
+                        <div class="absolute -inset-20 bg-gradient-radial from-gold-200/30 to-transparent rounded-full blur-3xl"></div>
+                        <img 
+                            src="https://picsum.photos/seed/perfume-bottle-gold/400/600.jpg" 
+                            alt="Featured Perfume" 
+                            class="relative w-72 h-auto object-contain drop-shadow-2xl"
+                        >
+                        <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 glass-panel px-6 py-3 rounded-full">
+                            <span class="text-sm font-medium text-charcoal">New Arrival</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center space-y-2 reveal">
+            <span class="text-xs uppercase tracking-widest text-stone-500">Scroll</span>
+            <div class="w-px h-12 bg-gradient-to-b from-gold-500 to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- Collections Section -->
+    <section id="collections" class="py-24 md:py-32 bg-cream">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <!-- Section Header -->
+            <div class="max-w-3xl mb-16 reveal">
+                <p class="text-xs uppercase tracking-[0.3em] text-gold-600 mb-4">Our Collections</p>
+                <h2 class="font-serif text-4xl md:text-5xl tracking-tight text-charcoal mb-6">Curated with Passion</h2>
+                <div class="w-16 h-px bg-gold-400"></div>
+            </div>
+
+            <!-- Collections Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                <!-- Collection 1 -->
+                <a href="#" class="group relative overflow-hidden aspect-[3/4] reveal">
+                    <img 
+                        src="https://picsum.photos/seed/fragrance-women/600/800.jpg" 
+                        alt="Women's Collection" 
+                        class="w-full h-full object-cover image-grayscale image-hover"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-8">
+                        <p class="text-xs uppercase tracking-widest text-gold-300 mb-2">For Her</p>
+                        <h3 class="font-serif text-2xl text-white mb-4">Feminine Essence</h3>
+                        <span class="inline-flex items-center text-white text-sm group-hover:text-gold-300 transition-colors">
+                            Explore
+                            <span class="iconify ml-2 w-4 h-4 transform group-hover:translate-x-2 transition-transform" data-icon="lucide:arrow-right"></span>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Collection 2 -->
+                <a href="#" class="group relative overflow-hidden aspect-[3/4] reveal" style="transition-delay: 0.1s">
+                    <img 
+                        src="https://picsum.photos/seed/fragrance-men/600/800.jpg" 
+                        alt="Men's Collection" 
+                        class="w-full h-full object-cover image-grayscale image-hover"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-8">
+                        <p class="text-xs uppercase tracking-widest text-gold-300 mb-2">For Him</p>
+                        <h3 class="font-serif text-2xl text-white mb-4">Magnetic Allure</h3>
+                        <span class="inline-flex items-center text-white text-sm group-hover:text-gold-300 transition-colors">
+                            Explore
+                            <span class="iconify ml-2 w-4 h-4 transform group-hover:translate-x-2 transition-transform" data-icon="lucide:arrow-right"></span>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Collection 3 -->
+                <a href="#" class="group relative overflow-hidden aspect-[3/4] reveal" style="transition-delay: 0.2s">
+                    <img 
+                        src="https://picsum.photos/seed/fragrance-unisex/600/800.jpg" 
+                        alt="Unisex Collection" 
+                        class="w-full h-full object-cover image-grayscale image-hover"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-8">
+                        <p class="text-xs uppercase tracking-widest text-gold-300 mb-2">Unisex</p>
+                        <h3 class="font-serif text-2xl text-white mb-4">Shared Elegance</h3>
+                        <span class="inline-flex items-center text-white text-sm group-hover:text-gold-300 transition-colors">
+                            Explore
+                            <span class="iconify ml-2 w-4 h-4 transform group-hover:translate-x-2 transition-transform" data-icon="lucide:arrow-right"></span>
+                        </span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bestsellers Section -->
+    <section id="bestsellers" class="py-24 md:py-32 bg-charcoal">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <p class="text-xs uppercase tracking-[0.3em] text-gold-400 mb-4">Bestsellers</p>
+                <h2 class="font-serif text-4xl md:text-5xl tracking-tight text-white mb-6">Most Loved Fragrances</h2>
+                <div class="w-16 h-px bg-gold-500 mx-auto"></div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Product 1 -->
+                <div class="group reveal">
+                    <div class="relative overflow-hidden aspect-square mb-6 bg-stone-900">
+                        <img 
+                            src="https://picsum.photos/seed/perfume-noir/500/500.jpg" 
+                            alt="Noir Élégance" 
+                            class="w-full h-full object-cover image-hover"
+                        >
+                        <div class="absolute top-4 left-4 glass-dark px-3 py-1 rounded-full">
+                            <span class="text-xs uppercase tracking-wider text-gold-300">Bestseller</span>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-charcoal/50">
+                            <button class="px-6 py-3 bg-white text-charcoal text-sm uppercase tracking-wider hover:bg-gold-100 transition-colors">
+                                Quick View
+                            </button>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="font-serif text-xl text-white mb-1">Noir Élégance</h3>
+                        <p class="text-sm text-stone-400 mb-2">Woody • Spicy • Musk</p>
+                        <p class="text-gold-400 font-medium">$185.00</p>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="group reveal" style="transition-delay: 0.1s">
+                    <div class="relative overflow-hidden aspect-square mb-6 bg-stone-900">
+                        <img 
+                            src="https://picsum.photos/seed/perfume-rose/500/500.jpg" 
+                            alt="Rose Pétale" 
+                            class="w-full h-full object-cover image-hover"
+                        >
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-charcoal/50">
+                            <button class="px-6 py-3 bg-white text-charcoal text-sm uppercase tracking-wider hover:bg-gold-100 transition-colors">
+                                Quick View
+                            </button>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="font-serif text-xl text-white mb-1">Rose Pétale</h3>
+                        <p class="text-sm text-stone-400 mb-2">Floral • Fresh • Feminine</p>
+                        <p class="text-gold-400 font-medium">$165.00</p>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="group reveal" style="transition-delay: 0.2s">
+                    <div class="relative overflow-hidden aspect-square mb-6 bg-stone-900">
+                        <img 
+                            src="https://picsum.photos/seed/perfume-oud/500/500.jpg" 
+                            alt="Oud Royal" 
+                            class="w-full h-full object-cover image-hover"
+                        >
+                        <div class="absolute top-4 left-4 glass-dark px-3 py-1 rounded-full">
+                            <span class="text-xs uppercase tracking-wider text-gold-300">New</span>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-charcoal/50">
+                            <button class="px-6 py-3 bg-white text-charcoal text-sm uppercase tracking-wider hover:bg-gold-100 transition-colors">
+                                Quick View
+                            </button>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="font-serif text-xl text-white mb-1">Oud Royal</h3>
+                        <p class="text-sm text-stone-400 mb-2">Oud • Amber • Leather</p>
+                        <p class="text-gold-400 font-medium">$245.00</p>
+    
